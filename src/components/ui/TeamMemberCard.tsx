@@ -4,7 +4,7 @@ import type { TeamMember } from '@/types/types'
 
 interface TeamMemberCardProps {
   member: TeamMember
-  onSelect: (member: TeamMember) => void
+  onSelect: (member: TeamMember, card: HTMLElement) => void
 }
 
 const TeamMemberCard = forwardRef<HTMLDivElement, TeamMemberCardProps>(
@@ -58,7 +58,7 @@ const TeamMemberCard = forwardRef<HTMLDivElement, TeamMemberCardProps>(
           type="button"
           aria-haspopup="dialog"
           aria-label={t('team.openAria', { name: member.name })}
-          onClick={() => onSelect(member)}
+          onClick={(event) => onSelect(member, event.currentTarget.parentElement!)}
           className="
             absolute inset-0 z-20 cursor-pointer rounded-[inherit]
             transition-colors hover:bg-forest-950/10

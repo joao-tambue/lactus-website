@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react'
 import TeamMemberCard from '@/components/ui/TeamMemberCard'
+import { useCardMorph } from '@/hooks/useCardMorph'
 import { useCarousel } from '@/hooks/useCarousel'
 import { teamMembers } from '@/data/teamMembers'
 import type { TeamMember } from '@/types/types'
@@ -9,8 +9,7 @@ import { TeamMemberDialog } from './TeamMemberDialog'
 
 export default function Team() {
   const { t } = useTranslation('home')
-  const [selected, setSelected] = useState<TeamMember | null>(null)
-  const closeDialog = useCallback(() => setSelected(null), [])
+  const { selected, open, close } = useCardMorph<TeamMember>()
 
   const { slots, next, prev } = useCarousel({
     itemCount: teamMembers.length,
@@ -50,7 +49,7 @@ export default function Team() {
                 ${isActive ? 'z-10 scale-110 opacity-100' : 'scale-90 opacity-70'}
               `}
             >
-              <TeamMemberCard member={member} onSelect={setSelected} />
+              <TeamMemberCard member={member} onSelect={open} />
             </div>
           )
         })}
@@ -76,7 +75,7 @@ export default function Team() {
       </div>
 
       {selected && (
-        <TeamMemberDialog member={selected} onClose={closeDialog} />
+        <TeamMemberDialog member={selected} onClose={close} />
       )}
     </section>
   )
