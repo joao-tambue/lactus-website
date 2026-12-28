@@ -10,10 +10,6 @@ import { Sprout } from './Sprout'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/**
- * Hero em corte de solo: em cima, a Lactus e o rebento; em baixo, as raízes
- * (que também são pistas de circuito) a ramificar para as quatro áreas.
- */
 export function Hero() {
   const { t } = useTranslation('home')
   const scope = useRef<HTMLElement>(null)
