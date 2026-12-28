@@ -22,7 +22,6 @@ const navLinks = [
 
 const sectionIds = navLinks.map((link) => link.hash)
 
-// Duas formas do header: largo e transparente no topo; cápsula flutuante no scroll.
 const barVariants = {
   top: {
     maxWidth: 1280,
@@ -51,7 +50,6 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isFloating, setIsFloating] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
-  // Com o menu móvel aberto a barra fica sempre em cápsula (fundo legível)
   const isCapsule = isFloating || isMenuOpen
 
   const pathname = useRouterState({ select: (state) => state.location.pathname })
@@ -60,7 +58,6 @@ export function Header() {
   const { scrollY, scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30 })
 
-  // Onde começou o movimento atual (para medir distância percorrida numa direção)
   const direction = useRef<'up' | 'down' | null>(null)
   const directionStart = useRef(0)
 
@@ -78,10 +75,6 @@ export function Header() {
     }
     const travelled = Math.abs(latest - directionStart.current)
 
-    // Perto do topo: sempre visível.
-    // A descer: esconde depois de ~80px (os passos pequenos do fim do scroll
-    // continuam a contar como "a descer", por isso não volta ao parar).
-    // A subir: só reaparece depois de ~160px, um gesto intencional.
     if (latest < 160) setIsHidden(false)
     else if (current === 'down' && travelled > 80 && !isMenuOpen) setIsHidden(true)
     else if (current === 'up' && travelled > 160) setIsHidden(false)
@@ -116,7 +109,6 @@ export function Header() {
               />
             </Link>
 
-            {/* Desktop nav: a pílula verde desliza para a secção ativa */}
             <nav className="hidden items-center gap-1 lg:flex">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.hash
@@ -163,15 +155,19 @@ export function Header() {
               </button>
             </div>
 
-            <button
-              type="button"
-              aria-label={isMenuOpen ? t('header.menu.closeAria') : t('header.menu.openAria')}
-              aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen((open) => !open)}
-              className="flex size-10 items-center justify-center rounded-full text-neutral-950 lg:hidden"
-            >
-              {isMenuOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
-            </button>
+            <div className="flex items-center gap-3 lg:hidden">
+              <LanguageSwitcher compact />
+
+              <button
+                type="button"
+                aria-label={isMenuOpen ? t('header.menu.closeAria') : t('header.menu.openAria')}
+                aria-expanded={isMenuOpen}
+                onClick={() => setIsMenuOpen((open) => !open)}
+                className="flex size-10 items-center justify-center rounded-full text-neutral-950"
+              >
+                {isMenuOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
+              </button>
+            </div>
           </div>
 
           <AnimatePresence initial={false}>
@@ -209,13 +205,12 @@ export function Header() {
                     ))}
                   </nav>
 
-                  <div className="mt-5 flex items-center justify-between gap-4 px-3">
-                    <LanguageSwitcher />
+                  <div className="mt-5 px-3">
                     <Link
                       to="/"
                       hash="contact"
                       onClick={() => setIsMenuOpen(false)}
-                      className="whitespace-nowrap rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-semibold text-white"
+                      className="block rounded-full bg-neutral-950 px-6 py-3 text-center text-sm font-semibold text-white"
                     >
                       {t('header.signUp')}
                     </Link>
@@ -225,7 +220,6 @@ export function Header() {
             )}
           </AnimatePresence>
 
-          {/* Progresso de leitura: uma "raiz" lima que cresce na base da cápsula */}
           <motion.span
             aria-hidden="true"
             className="absolute inset-x-6 bottom-0 h-0.5 origin-left rounded-full bg-leaf-400"

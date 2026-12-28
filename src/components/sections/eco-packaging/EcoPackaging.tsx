@@ -19,8 +19,8 @@ export function EcoPackaging() {
           />
         </h2>
 
-        <div className="-mx-6 mt-15 overflow-x-auto px-6 pb-2 sm:-mx-10 sm:px-10 lg:mx-0 lg:overflow-visible lg:px-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div className="flex w-max gap-6 lg:w-full lg:justify-center">
+        <div className="-mx-6 mt-15 overflow-x-auto px-6 pb-6 sm:-mx-10 sm:px-10 xl:mx-0 xl:overflow-visible xl:px-0 pointer-coarse:[scrollbar-width:none] pointer-coarse:[&::-webkit-scrollbar]:hidden">
+          <div className="flex w-max gap-6 xl:w-full xl:justify-center">
             <div className="relative h-89.5 w-66.75 shrink-0 overflow-hidden rounded-2xl">
               <img
                 src="/eco-packaging/card-leaves.png"

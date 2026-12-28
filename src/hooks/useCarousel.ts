@@ -1,74 +1,39 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
+import { useCallback, useState } from 'react'
 
 interface UseCarouselOptions {
   itemCount: number
-  /** Gap entre os cards em px — precisa bater com a classe "gap-*" usada no track */
-  gap?: number
+  initialIndex?: number
+  buffer?: number
 }
 
-/**
- * Carrossel tipo coverflow: a card ativa é sempre centrada no container.
- */
-export function useCarousel({ itemCount, gap = 24 }: UseCarouselOptions) {
-  const trackRef = useRef<HTMLDivElement>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
+export interface CarouselSlot {
+  position: number
+  itemIndex: number
+  offset: number
+}
 
-  const [index, setIndex] = useState(
-    () => Math.min(1, Math.max(0, itemCount - 1)),
-  )
-  const indexRef = useRef(index)
-  useEffect(() => {
-    indexRef.current = index
-  }, [index])
+export function useCarousel({
+  itemCount,
+  initialIndex = 0,
+  buffer = 4,
+}: UseCarouselOptions) {
+  const [position, setPosition] = useState(initialIndex)
 
-  const maxIndex = Math.max(0, itemCount - 1)
+  const next = useCallback(() => setPosition((current) => current + 1), [])
+  const prev = useCallback(() => setPosition((current) => current - 1), [])
 
-  /** Posição X que deixa a card de índice `i` centrada no container */
-  const getCenterX = useCallback(
-    (i: number) => {
-      const container = containerRef.current
-      const firstCard = trackRef.current?.children[0] as HTMLElement | undefined
-      if (!container || !firstCard) return 0
-      const cardWidth = firstCard.offsetWidth
-      return container.offsetWidth / 2 - cardWidth / 2 - i * (cardWidth + gap)
-    },
-    [gap],
-  )
+  const slots: CarouselSlot[] =
+    itemCount === 0
+      ? []
+      : Array.from({ length: buffer * 2 + 1 }, (_, i) => {
+          const offset = i - buffer
+          const slotPosition = position + offset
+          return {
+            position: slotPosition,
+            itemIndex: ((slotPosition % itemCount) + itemCount) % itemCount,
+            offset,
+          }
+        })
 
-  const goTo = useCallback(
-    (nextIndex: number) => {
-      const clamped = Math.min(Math.max(nextIndex, 0), maxIndex)
-      setIndex(clamped)
-      gsap.to(trackRef.current, {
-        x: getCenterX(clamped),
-        duration: 0.7,
-        ease: 'power3.out',
-      })
-    },
-    [getCenterX, maxIndex],
-  )
-
-  const next = useCallback(() => goTo(index + 1), [goTo, index])
-  const prev = useCallback(() => goTo(index - 1), [goTo, index])
-
-  // Centra a card ativa na montagem e ao redimensionar
-  useLayoutEffect(() => {
-    function centerCurrent() {
-      gsap.set(trackRef.current, { x: getCenterX(indexRef.current) })
-    }
-    centerCurrent()
-    window.addEventListener('resize', centerCurrent)
-    return () => window.removeEventListener('resize', centerCurrent)
-  }, [getCenterX])
-
-  return {
-    trackRef,
-    containerRef,
-    index,
-    canGoPrev: index > 0,
-    canGoNext: index < maxIndex,
-    next,
-    prev,
-  }
+  return { slots, next, prev }
 }

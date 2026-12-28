@@ -4,10 +4,11 @@ import type { TeamMember } from '@/types/types'
 
 interface TeamMemberCardProps {
   member: TeamMember
+  onSelect: (member: TeamMember) => void
 }
 
 const TeamMemberCard = forwardRef<HTMLDivElement, TeamMemberCardProps>(
-  ({ member }, ref) => {
+  ({ member, onSelect }, ref) => {
     const { t } = useTranslation('home')
 
     return (
@@ -50,6 +51,18 @@ const TeamMemberCard = forwardRef<HTMLDivElement, TeamMemberCardProps>(
             pointer-events-none absolute bottom-0 right-0
             h-[94%] w-auto max-w-[80%]
             object-contain object-bottom
+          "
+        />
+
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={t('team.openAria', { name: member.name })}
+          onClick={() => onSelect(member)}
+          className="
+            absolute inset-0 z-20 cursor-pointer rounded-[inherit]
+            transition-colors hover:bg-forest-950/10
+            focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-leaf-400
           "
         />
       </div>

@@ -3,7 +3,6 @@
 @theme {
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand palette */
   --color-forest-950: #003f2e;
   --color-forest-800: #265949;
   --color-forest-700: #416d64;
@@ -15,7 +14,6 @@
   --color-mist-100: #efefef;
   --color-ash-200: #b0b0b0;
 
-  /* Text and line colors */
   --color-ink-950: #0f172a;
   --color-ink-900: #010707;
   --color-ink-800: #1e1e1e;
@@ -26,7 +24,41 @@
   --color-line-400: #667085;
 }
 
-/* Lumi: ilustração viva (microrganismos → corrente → LED) */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--color-leaf-400);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-forest-700);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-leaf-400) transparent;
+    }
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
 .lumi-current {
   stroke-dasharray: 5 15;
   animation: lumi-current 1.4s linear infinite;

@@ -16,13 +16,13 @@ export function WorldCleaner() {
             {t('worldCleaner.supporting')}
           </p>
         </div>
+      </div>
 
-        <div className="-mx-6 mt-15 overflow-x-auto px-6 pb-2 sm:-mx-10 sm:px-10 lg:mx-0 lg:overflow-visible lg:px-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div className="flex w-max gap-6 lg:w-full lg:justify-center">
-            {worldCleanerCards.map((card) => (
-              <WorldCleanerCard key={card.id} {...card} />
-            ))}
-          </div>
+      <div className="-mx-6 mt-15 overflow-x-auto px-6 pb-6 sm:-mx-10 sm:px-[max(2.5rem,calc((100%-76.875rem)/2+2.5rem))] min-[1520px]:mx-0 min-[1520px]:overflow-visible min-[1520px]:px-0 pointer-coarse:[scrollbar-width:none] pointer-coarse:[&::-webkit-scrollbar]:hidden">
+        <div className="flex w-max gap-6 min-[1520px]:w-full min-[1520px]:justify-center">
+          {worldCleanerCards.map((card) => (
+            <WorldCleanerCard key={card.id} {...card} />
+          ))}
         </div>
       </div>
     </section>

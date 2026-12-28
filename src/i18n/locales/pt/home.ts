@@ -114,37 +114,48 @@ export const home = {
       'A Lactus é formada por uma equipa jovem, multidisciplinar e comprometida com a inovação e o impacto social.',
     prevAria: 'Anterior',
     nextAria: 'Próximo',
+    openAria: 'Ver perfil de {{name}}',
+    closeAria: 'Fechar perfil',
+    socialAria: '{{network}} de {{name}}',
     members: {
       anabelmoFeijo: {
         role: 'CEO & Fundador',
+        bio: 'Responsável pela visão estratégica, liderança e desenvolvimento da startup.',
         imageAlt: 'Retrato de Anabelmo Feijó',
       },
       israelPedro: {
         role: 'CTO & Fundador',
+        bio: 'Lidera a área tecnológica, o desenvolvimento de sistemas e a inovação.',
         imageAlt: 'Retrato de Israel Pedro',
       },
       catarinaMonteiro: {
         role: 'Gestora de Projetos',
+        bio: 'Responsável pela organização, planeamento e execução dos projetos.',
         imageAlt: 'Retrato de Catarina Monteiro',
       },
       luisaTimoteo: {
         role: 'Robótica e Eletrónica',
+        bio: 'Integra a área de robótica e eletrónica da Lactus.',
         imageAlt: 'Retrato de Luísa Timóteo',
       },
       joaoTambue: {
         role: 'Desenvolvedor de Software',
+        bio: 'Integra a equipa de desenvolvimento de software da Lactus.',
         imageAlt: 'Retrato de João Tambue',
       },
       leriaBumba: {
         role: 'Robótica e Eletrónica',
+        bio: 'Integra a área de robótica e eletrónica da Lactus.',
         imageAlt: 'Retrato de Leria Bumba',
       },
       pauloSanguli: {
         role: 'Desenvolvedor de Software Backend',
+        bio: 'Integra a equipa de software da Lactus, na área de backend.',
         imageAlt: 'Retrato de Paulo Sanguli',
       },
       lourencoCardoso: {
         role: 'Desenvolvedor de Software Frontend & Mobile',
+        bio: 'Integra a equipa de software da Lactus, nas áreas de frontend e mobile.',
         imageAlt: 'Retrato de Lourenco Cardoso',
       },
     },

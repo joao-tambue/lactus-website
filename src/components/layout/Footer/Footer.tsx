@@ -22,8 +22,8 @@ const solutionsLinks = [
 
 const socialLinks = [
   { key: 'facebook', href: '#', Icon: FacebookLogo },
-  { key: 'instagram', href: '#', Icon: InstagramLogo },
-  { key: 'linkedin', href: '#', Icon: LinkedinLogo },
+  { key: 'instagram', href: 'https://www.instagram.com/lactus_ao', Icon: InstagramLogo },
+  { key: 'linkedin', href: 'https://www.linkedin.com/company/lactusao/home/', Icon: LinkedinLogo },
 ] as const
 
 export function Footer() {
@@ -34,7 +34,6 @@ export function Footer() {
     <footer className="bg-[#031913] text-white">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
-          {/* Marca */}
           <div className="flex flex-col gap-6">
             <a href="/" className="flex shrink-0 items-center gap-2.5">
               <LogoMark className="size-9" />
@@ -50,6 +49,10 @@ export function Footer() {
                 <a
                   key={key}
                   href={href}
+                  {...(href.startsWith('http') && {
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                  })}
                   aria-label={t(`footer.social.${key}`)}
                   className="flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-lime-300 hover:text-[#031913]"
                 >
@@ -59,7 +62,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Empresa */}
           <nav aria-label={t('footer.companyTitle')}>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white/40">
               {t('footer.companyTitle')}
@@ -79,7 +81,6 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Soluções */}
           <nav aria-label={t('footer.solutionsTitle')}>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white/40">
               {t('footer.solutionsTitle')}

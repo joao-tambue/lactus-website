@@ -8,8 +8,16 @@ export type TeamMemberId =
   | 'pauloSanguli'
   | 'lourencoCardoso'
 
+export interface TeamMemberSocials {
+  linkedin?: string
+  instagram?: string
+  facebook?: string
+  github?: string
+}
+
 export interface TeamMember {
   id: TeamMemberId
   name: string
   imageSrc: string
+  socials: TeamMemberSocials
 }

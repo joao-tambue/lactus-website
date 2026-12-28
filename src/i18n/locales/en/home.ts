@@ -113,37 +113,48 @@ export const home = {
       'Lactus is made up of a young, multidisciplinary team committed to innovation and social impact.',
     prevAria: 'Previous',
     nextAria: 'Next',
+    openAria: 'View profile of {{name}}',
+    closeAria: 'Close profile',
+    socialAria: '{{name}} on {{network}}',
     members: {
       anabelmoFeijo: {
         role: 'CEO & Founder',
+        bio: "Responsible for the startup's strategic vision, leadership and development.",
         imageAlt: 'Portrait of Anabelmo Feijó',
       },
       israelPedro: {
         role: 'CTO & Founder',
+        bio: 'Leads technology, systems development and innovation.',
         imageAlt: 'Portrait of Israel Pedro',
       },
       catarinaMonteiro: {
         role: 'Project Manager',
+        bio: 'Responsible for organising, planning and delivering projects.',
         imageAlt: 'Portrait of Catarina Monteiro',
       },
       joaoTambue: {
         role: 'Software Developer',
+        bio: 'Part of the software development team at Lactus.',
         imageAlt: 'Portrait of João Tambue',
       },
       leriaBumba: {
         role: 'Robotics and Electronics',
+        bio: 'Part of the robotics and electronics team at Lactus.',
         imageAlt: 'Portrait of Leria Bumba',
       },
       luisaTimoteo: {
         role: 'Robotics and Electronics',
+        bio: 'Part of the robotics and electronics team at Lactus.',
         imageAlt: 'Portrait of Luísa Timóteo',
       },
       pauloSanguli: {
         role: 'Backend Software Developer',
+        bio: 'Part of the software team at Lactus, working on backend.',
         imageAlt: 'Portrait of Paulo Sanguli',
       },
       lourencoCardoso: {
         role: 'Frontend & Mobile Software Developer',
+        bio: 'Part of the software team at Lactus, working on frontend and mobile.',
         imageAlt: 'Portrait of Lourenco Cardoso',
       },
     },

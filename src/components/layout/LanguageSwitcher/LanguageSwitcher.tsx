@@ -7,7 +7,11 @@ const languages = [
   { code: 'pt', labelKey: 'language.pt' },
 ] as const
 
-export function LanguageSwitcher() {
+interface LanguageSwitcherProps {
+  compact?: boolean
+}
+
+export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
   const { i18n, t } = useTranslation('common')
   const [isOpen, setIsOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -43,10 +47,10 @@ export function LanguageSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={t('language.aria')}
-        className="flex items-center gap-1.5 text-sm font-medium text-neutral-950"
+        className="flex min-h-10 items-center gap-1.5 text-sm font-medium text-neutral-950"
       >
         <GlobeIcon className="size-4" />
-        <span className="uppercase">{t(current.labelKey)}</span>
+        <span className="uppercase">{compact ? current.code : t(current.labelKey)}</span>
         <ChevronDownIcon
           className={`size-4 transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
